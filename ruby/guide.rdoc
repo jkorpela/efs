@@ -1,0 +1,85 @@
+###############################################################################
+#
+# Copyright (c) 1999-2026 EcoFinSys LLC
+#
+# File    : guide.rdoc
+# Date    : 12/17/2026
+# Author  : Juha Korpela
+#
+# SPDX-License-Identifier: MIT
+#
+###############################################################################
+#
+# This software is licensed under the MIT License. Permission is granted to
+# use, copy, modify, merge, publish, distribute, sublicense, and sell copies
+# of this software, subject to the terms and conditions of the MIT License.
+# All copies or substantial portions of this software must retain the
+# copyright and permission notices. For the full license text, see the
+# accompanying LICENSE file or visit https://opensource.org/license/mit.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+#
+###############################################################################
+
+= EFS for Ruby 4
+
+Use EFS::DateTime for civil timestamps and EFS::DateTime::TimeScale
+for clock readings. Each method includes a runnable Ruby example and
+its expected output. Use the search box to find a method by name.
+
+== Add a calendar month
+
+EFS::Term uses an uppercase unit followed by two digits. For example,
++M01+ means one month, +D07+ means seven days and +Y10+ means ten years.
+Adding one month to January 31 in a leap year clamps the result to
+February 29 while preserving the time of day.
+
+  require "efs"
+  dt = EFS::DateTime
+  start = dt.make_ns(2024, 1, 31, 12, 0, 0, 123456789)
+  result = dt.add_term(start, EFS::Term.new("M01"))
+  puts dt.to_s(result) # => 20240229T12:00:00.123456789
+
+Civil timestamps cover 1900-01-01 through 2258-11-10. Use
+EFS::DateTime.days_between to compare civil dates and
+EFS::DateTime::TimeScale.elapsed to measure elapsed SI seconds.
+
+== Convert a UTC leap second to TAI
+
+Keep the scale and leap-second flag together with the timestamp.
+The built-in UTC history covers 1960-01-01 through 2027-01-01 inclusive.
+Supply an updated history for later UTC dates.
+
+  require "efs"
+  ts = EFS::DateTime::TimeScale
+  leap = ts.parse("UTC", "2016-12-31T23:59:60.123456789Z")
+  puts ts.to_s(ts.convert(leap, "TAI")) # => 2017-01-01T00:00:36.123456789
+
+== Convert UTC to UT1
+
+Supply DUT1, the difference between UT1 and UTC in seconds, for the
+observation date. The context uses string keys. This example uses
+the offset for one reading on January 1, 2017.
+
+  require "efs"
+  ts = EFS::DateTime::TimeScale
+  utc = ts.parse("UTC", "2017-01-01T12:00:00Z")
+  context = {"utc_date" => 20170101, "dut1" => 0.59072865}
+  puts ts.to_s(ts.convert(utc, "UT1", context)) # => 2017-01-01T12:00:00.590728650
+
+== Run the examples locally
+
+From the project root, use the local extension to run all five Ruby
+example programs. This also works when another installed gem provides
+the same library name.
+
+  ruby -Ibuild/ruby ruby/examples/run_all.rb
+
+See EFS::Error for invalid input handling and EFS::DateTime::Gregorian
+for low-level calendar conversions.

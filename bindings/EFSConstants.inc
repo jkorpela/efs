@@ -1,0 +1,84 @@
+/******************************************************************************
+*
+* Copyright (c) 1999-2026 EcoFinSys LLC
+*
+* File    : EFSConstants.inc
+* Date    : 12/18/2026
+* Author  : Juha Korpela
+*
+* SPDX-License-Identifier: MIT
+*
+*******************************************************************************
+*
+* This software is licensed under the MIT License. Permission is granted to
+* use, copy, modify, merge, publish, distribute, sublicense, and sell copies
+* of this software, subject to the terms and conditions of the MIT License.
+* All copies or substantial portions of this software must retain the
+* copyright and permission notices. For the full license text, see the
+* accompanying LICENSE file or visit https://opensource.org/license/mit.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+* THE SOFTWARE.
+*
+******************************************************************************/
+
+EFS_CONSTANT(efs, SUNDAY, EFS::SUNDAY)
+EFS_CONSTANT(efs, MONDAY, EFS::MONDAY)
+EFS_CONSTANT(efs, TUESDAY, EFS::TUESDAY)
+EFS_CONSTANT(efs, WEDNESDAY, EFS::WEDNESDAY)
+EFS_CONSTANT(efs, THURSDAY, EFS::THURSDAY)
+EFS_CONSTANT(efs, FRIDAY, EFS::FRIDAY)
+EFS_CONSTANT(efs, SATURDAY, EFS::SATURDAY)
+EFS_CONSTANT(efs, JANUARY, EFS::JANUARY)
+EFS_CONSTANT(efs, FEBRUARY, EFS::FEBRUARY)
+EFS_CONSTANT(efs, MARCH, EFS::MARCH)
+EFS_CONSTANT(efs, APRIL, EFS::APRIL)
+EFS_CONSTANT(efs, MAY, EFS::MAY)
+EFS_CONSTANT(efs, JUNE, EFS::JUNE)
+EFS_CONSTANT(efs, JULY, EFS::JULY)
+EFS_CONSTANT(efs, AUGUST, EFS::AUGUST)
+EFS_CONSTANT(efs, SEPTEMBER, EFS::SEPTEMBER)
+EFS_CONSTANT(efs, OCTOBER, EFS::OCTOBER)
+EFS_CONSTANT(efs, NOVEMBER, EFS::NOVEMBER)
+EFS_CONSTANT(efs, DECEMBER, EFS::DECEMBER)
+EFS_CONSTANT(efs, FORMAT_SUMMIT, EFS::FORMAT_SUMMIT)
+EFS_CONSTANT(efs, FORMAT_MATLAB, EFS::FORMAT_MATLAB)
+EFS_CONSTANT(efs, FORMAT_MATLAB_TEFSE, EFS::FORMAT_MATLAB_TEFSE)
+EFS_CONSTANT(efs, FORMAT_FULL, EFS::FORMAT_FULL)
+EFS_CONSTANT(efs, FORMAT_EUROPEAN, EFS::FORMAT_EUROPEAN)
+EFS_CONSTANT(efs, FORMAT_FINNISH, EFS::FORMAT_FINNISH)
+EFS_CONSTANT(efs, FORMAT_DATETIME, EFS::FORMAT_DATETIME)
+EFS_CONSTANT(efs, PERIOD_NONE, EFS::PERIOD_NONE)
+EFS_CONSTANT(efs, PERIOD_ZERO, EFS::PERIOD_ZERO)
+EFS_CONSTANT(efs, PERIOD_DAILY, EFS::PERIOD_DAILY)
+EFS_CONSTANT(efs, PERIOD_WEEKLY, EFS::PERIOD_WEEKLY)
+EFS_CONSTANT(efs, PERIOD_MONTHLY, EFS::PERIOD_MONTHLY)
+EFS_CONSTANT(efs, PERIOD_YEARLY, EFS::PERIOD_YEARLY)
+EFS_CONSTANT(efs, PERIOD_QUARTERLY, EFS::PERIOD_QUARTERLY)
+EFS_CONSTANT(efs, PERIOD_SEMIANNUAL, EFS::PERIOD_SEMIANNUAL)
+EFS_CONSTANT(efs, PERIOD_NIU, EFS::PERIOD_NIU)
+EFS_CONSTANT(datetime, Format_Summit, EFS::DateTime::Format_Summit)
+EFS_CONSTANT(datetime, Format_Matlab, EFS::DateTime::Format_Matlab)
+EFS_CONSTANT(datetime, Format_Matlab_Terse, EFS::DateTime::Format_Matlab_Terse)
+EFS_CONSTANT(datetime, Format_Full, EFS::DateTime::Format_Full)
+EFS_CONSTANT(datetime, Format_European, EFS::DateTime::Format_European)
+EFS_CONSTANT(datetime, Format_Finnish, EFS::DateTime::Format_Finnish)
+EFS_CONSTANT(datetime, DATE_PART, EFS::DateTime::DATE_PART)
+EFS_CONSTANT(datetime, MIN_MILLISECOND, EFS::DateTime::MIN_MILLISECOND)
+EFS_CONSTANT(datetime, MAX_MILLISECOND, EFS::DateTime::MAX_MILLISECOND)
+EFS_CONSTANT(datetime, NS_PER_MS, EFS::DateTime::NS_PER_MS)
+EFS_CONSTANT(datetime, MAX_NANOSECOND, EFS::DateTime::MAX_NANOSECOND)
+EFS_CONSTANT(datetime, MIN_YEAR, EFS::DateTime::MIN_YEAR)
+EFS_CONSTANT(datetime, MAX_YEAR, EFS::DateTime::MAX_YEAR)
+EFS_CONSTANT(datetime, MIN_DATE, EFS::DateTime::MIN_DATE)
+EFS_CONSTANT(datetime, MAX_DATE, EFS::DateTime::MAX_DATE)
+EFS_CONSTANT(datetime, MIN_DATETIME, EFS::DateTime::MIN_DATETIME)
+EFS_CONSTANT(datetime, MAX_DATETIME, EFS::DateTime::MAX_DATETIME)
+EFS_CONSTANT(datetime, INVALID_DATETIME, EFS::DateTime::INVALID_DATETIME)
+EFS_CONSTANT(gregorian, FIRST_CALENDAR_YEAR, EFS::DateTime::Gregorian::firstCalendarYear)
+EFS_CONSTANT(gregorian, LAST_CALENDAR_YEAR, EFS::DateTime::Gregorian::lastCalendarYear)
