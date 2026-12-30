@@ -73,6 +73,11 @@ static void checkClose(double actual, double expected, std::string_view message)
 
 static void checkTimestampLayout() {
 	static_assert(DT::DATE_PART == (TimeStamp{1} << 47));
+	static_assert(!DT::Gregorian::valid_timestamp(DT::MAX_NANOSECOND)); // Day zero, valid clock.
+	static_assert(DT::Gregorian::valid_timestamp(DT::MIN_DATETIME));
+	static_assert(DT::Gregorian::valid_timestamp(DT::MAX_DATETIME));
+	static_assert(!DT::Gregorian::valid_timestamp(DT::MAX_DATETIME + 1));
+	static_assert(!DT::Gregorian::valid_timestamp(std::numeric_limits<TimeStamp>::max()));
 	constexpr TimeStamp midnight = TimeStamp{45350} << 47;
 	constexpr TimeStamp stamp = midnight | 45'045'123'000'000ULL;
 	check(DT::make(2024, 2, 29, 12, 30, 45, 123) == stamp, "binary timestamp encoding");
@@ -94,12 +99,18 @@ static void checkTimestampLayout() {
 
 	constexpr auto last = midnight | DT::MAX_NANOSECOND;
 	constexpr auto next = TimeStamp{45351} << 47;
+	static_assert(last < next);
 	static_assert(DT::days_between(last, next) == 1);
 	static_assert(DT::days_between(next, last) == -1);
 	static_assert(DT::days_between(last, stamp) == 0);
 	static_assert(DT::days_between(DT::MAX_DATETIME, DT::MIN_DATETIME) == 1 - DT::MAX_DATE);
 	check(DT::add_nanoseconds(last, 1) == next && DT::add_nanoseconds(next, -1) == last,
 	      "clock arithmetic must skip unused time bits");
+	for (TimeStamp bad : {DT::MAX_NANOSECOND, DT::MAX_DATETIME + 1,
+	                      std::numeric_limits<TimeStamp>::max()}) {
+		check(!DT::is_valid_date(bad), "invalid packed timestamp accepted");
+		rejects([&] { DT::Gregorian::require_valid(bad); }, "explicit range validation");
+	}
 	for (TimeStamp bad : {last + 1, midnight | 100'000'000'000'000ULL, next - 1}) {
 		check(!DT::is_valid_date(bad), "unused time field accepted");
 		rejects([&] { DT::Gregorian::require_valid(bad); }, "explicit timestamp validation");
@@ -270,6 +281,9 @@ static void checkParsingAndTerms() {
 	checkClose(Term("S03").getFrequency(), 2.0 / 3.0, "semiannual frequency used integer division");
 	check(Term(EFS::PERIOD_MONTHLY, -1).getStep() == -1, "negative numeric step");
 	check(Term("D00").getFrequency() == 0.0, "zero tenor divided by zero");
+	check(Term("M03") == Term(EFS::PERIOD_MONTHLY, 3) && Term("M03") != Term("M04") &&
+	          Term("M12") != Term("Y01"),
+	      "terms compare by period and step");
 	const TimeStamp first = DT::date(2024, 1, 10);
 	const TimeStamp last = DT::date(2025, 1, 10);
 	check(Term::fromDates(first, last).isYearly(), "annual period classification");

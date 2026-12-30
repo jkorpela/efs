@@ -44,6 +44,7 @@ static_assert(EFS_ENABLE_TIMESTAMP_CHECKS == 0 || EFS_ENABLE_TIMESTAMP_CHECKS ==
 
 #include <array>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <string_view>
 
@@ -143,6 +144,8 @@ inline constexpr int MIN_DATE = 1;
 
 /// Last one-based day number.
 inline constexpr int MAX_DATE = 131'071;
+static_assert(std::numeric_limits<TimeStamp>::max() / DATE_PART == MAX_DATE,
+              "Timestamp validation assumes every nonzero day fits the calendar");
 
 /// Midnight on 1900-01-01.
 inline constexpr TimeStamp MIN_DATETIME = MIN_DATE * DATE_PART;
@@ -182,10 +185,9 @@ constexpr bool leap(int year) noexcept {
 	return year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
 }
 
-/// Check the packed range and the within-day remainder.
+/// The day field cannot exceed MAX_DATE. Reject day zero and unused clock values.
 constexpr bool valid_timestamp(TimeStamp timestamp) noexcept {
-	return timestamp - MIN_DATETIME <= MAX_DATETIME - MIN_DATETIME &&
-	       timestamp % DATE_PART <= MAX_NANOSECOND;
+	return timestamp >= MIN_DATETIME && timestamp % DATE_PART <= MAX_NANOSECOND;
 }
 
 /// Throw Error for a timestamp outside the civil range or with invalid time fields.

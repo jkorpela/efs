@@ -45,6 +45,13 @@ Julian dates and conversions between UTC, TAI, TT, UT1, GPS, TCG, TDB and TCB.
 
 [Build and test](#build-and-test) · [Language bindings](#ruby-python-and-elixir) · [Ruby HTML reference](#ruby-html-reference)
 
+## Changes in 0.1.1
+
+Timestamp validation now rejects day zero and unused nanosecond values
+without a redundant check on the maximum day. The existing 17-bit day and
+47-bit clock fields are unchanged. Timestamps saved with 0.1.0 remain valid.
+Rebuild C++ clients to pick up the updated inline validator.
+
 ## C++ API
 
 | Header | Purpose | Example |

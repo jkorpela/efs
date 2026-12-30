@@ -511,6 +511,18 @@ static void terms() {
 		a.writable() = term(a.values[0]);
 		return Handle{a.self};
 	});
+	const auto equal = [](Args a) {
+		const VALUE other = a.values[0];
+		return RTEST(rb_obj_is_kind_of(other, termClass)) && a.receiver() == term(other);
+	};
+	method<1>(termClass, "==", equal);
+	method<1>(termClass, "eql?", equal);
+	method<0>(termClass, "hash", [](Args a) {
+		const auto &t = a.receiver();
+		auto seed = rb_hash_start(static_cast<st_index_t>(t.period()));
+		seed = rb_hash_uint(seed, static_cast<st_index_t>(t.step()));
+		return Handle{ST2FIX(rb_hash_end(seed))};
+	});
 	method<0>(termClass, "to_stream", [](Args a) {
 		const auto &t = a.receiver();
 		std::ostringstream out;

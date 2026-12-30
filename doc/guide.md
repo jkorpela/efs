@@ -39,6 +39,16 @@ Each unsigned 64-bit value stores a one-based Gregorian day in the high
 The range is January 1, 1900 through November 10, 2258 inclusive.
 The integer carries no time zone or time scale.
 
+The largest 17-bit day number is 131,071, exactly @ref EFS::DateTime::MAX_DATE.
+A compile-time assertion protects that invariant. Validation rejects day zero
+and times above 86,399,999,999,999 nanoseconds since midnight. This includes
+invalid times on the last supported date.
+
+Keeping the day in the high bits lets unsigned comparisons order valid
+timestamps on the same civil timeline. Putting the time of day first would
+sort midnight before the final nanosecond of the previous day. The 0.1.1
+validation change keeps the 0.1.0 storage format.
+
 Use @ref EFS::DateTime::days_between to compare civil dates. One nanosecond
 across midnight counts as one calendar day. Use @ref EFS::Term to specify a
 calendar interval, with an uppercase unit and two digits, such as M03.

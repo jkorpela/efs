@@ -129,6 +129,14 @@ class Term:
     def __str__(self):
         return self.to_s()
 
+    def __eq__(self, other):
+        # M12 and Y01 are different terms.
+        return self._parts == other._parts if isinstance(other, Term) else NotImplemented
+
+    def __hash__(self):
+        # Do not change a term while a dictionary or set holds it.
+        return hash(self._parts)
+
     def freeze(self):
         """Prevent further updates to this term."""
         self._frozen = True

@@ -65,6 +65,19 @@ class TestTerm(OracleTest):
         with self.assertRaises(TypeError):
             term.replace(T.new("M01"))
 
+    def test_equality(self):
+        self.assertEqual(T("M03"), T(efs.PERIOD_MONTHLY, 3))
+        self.assertNotEqual(T("M03"), T("M04"))
+        self.assertNotEqual(T("M12"), T("Y01"))
+        self.assertNotEqual(T("M03"), "M03")
+        self.assertFalse(T("M03") == T("M03")._parts)
+        # Freezing controls updates and does not change the value.
+        self.assertEqual(T("M03").freeze(), T("M03"))
+
+    def test_hash(self):
+        self.assertEqual({T("M03"): 1}[T("M03")], 1)
+        self.assertEqual(len({T("M03"), T("M03"), T(efs.PERIOD_MONTHLY, -3)}), 2)
+
     def test_set_period(self):
         term = T.new("M03")
         term.set_period(efs.PERIOD_WEEKLY)

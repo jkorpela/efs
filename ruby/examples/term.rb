@@ -375,6 +375,38 @@ term = EFS::Term.new("M03")
 term.step = 6
 p term.to_s # => "M06"
 
+# Example term_==
+# call-seq:
+#   term == other -> true or false
+#
+# Compare the period and the signed step. Twelve months and one year are different terms.
+# Other classes compare as false.
+
+quarter = EFS::Term.new("M03")
+p quarter == EFS::Term.new(EFS::PERIOD_MONTHLY, 3) # => true
+p EFS::Term.new("M12") == EFS::Term.new("Y01") # => false
+
+# Example term_eql?
+# call-seq:
+#   term.eql?(other) -> true or false
+#
+# Apply the same comparison as == when a Hash or uniq compares keys.
+
+quarter = EFS::Term.new("M03")
+p quarter.eql?(EFS::Term.new("M03")) # => true
+
+# Example term_hash
+# call-seq:
+#   term.hash -> Integer
+#
+# Equal terms share a hash value and find the same Hash entry. Do not change a term while
+# it serves as a key.
+
+rates = {EFS::Term.new("M03") => 0.05}
+key = EFS::Term.new("M03")
+p key.hash == EFS::Term.new("M03").hash # => true
+p rates[key] # => 0.05
+
 # Example term_to_s
 # call-seq:
 #   term.to_s -> String

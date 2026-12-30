@@ -47,13 +47,13 @@ class EFSExamplesTest < Minitest::Test
 
   def test_snake_case_api
     invalid = ExampleCatalog.entries.reject do |entry|
-      entry.method.to_s.match?(/\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*[!?=]?\z/)
+      entry.method == :== || entry.method.to_s.match?(/\A[a-z][a-z0-9]*(?:_[a-z0-9]+)*[!?=]?\z/)
     end
     assert_empty invalid.map(&:key)
   end
 
   ExampleCatalog.entries.each do |example|
-    name = example.key.sub(/=\z/, "_assignment")
+    name = example.key.sub(/(?<!=)=\z/, "_assignment")
     define_method("test_#{name}") do
       expected = example.section.lines(chomp: true).filter_map do |line|
         line[/ # => (.+)$/, 1]

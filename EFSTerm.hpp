@@ -82,6 +82,9 @@ public:
 	/// Copy the period and step.
 	Term &operator=(const Term &right);
 
+	/// Compare the period and step as stored. M12 and Y01 are different terms.
+	bool operator==(const Term &) const = default;
+
 	/// Return the unit.
 	const Period &period() const;
 

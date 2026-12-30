@@ -104,7 +104,7 @@ class OracleTest < Minitest::Test
   def self.covers(scope)
     define_method(:test_method_coverage) do
       entries = ExampleCatalog.entries.select { |entry| entry.scope == scope }
-      tests = entries.map { |entry| "test_#{entry.name}".sub(/=\z/, "_assignment") }
+      tests = entries.map { |entry| "test_#{entry.name}".sub(/(?<!=)=\z/, "_assignment") }
       refute_empty tests
       assert_empty tests - self.class.runnable_methods, scope.name
     end

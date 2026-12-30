@@ -59,6 +59,26 @@ class TestTerm < OracleTest
     assert_raises(FrozenError) { term.replace(T.new("M01")) }
   end
 
+  define_method(:"test_==") do
+    assert T.new("M03") == T.new(PERIOD_MONTHLY, 3)
+    refute T.new("M03") == T.new("M04")
+    refute T.new("M12") == T.new("Y01")
+    refute T.new("M03") == "M03"
+    refute T.new("M03") == nil
+  end
+
+  def test_eql?
+    assert T.new("M03").eql?(T.new("M03"))
+    refute T.new("M03").eql?(T.new("W03"))
+    refute T.new("M03").eql?(3)
+  end
+
+  def test_hash
+    assert_equal T.new("M03").hash, T.new("M03").hash
+    assert_equal :found, {T.new("M03") => :found}[T.new("M03")]
+    assert_equal 2, [T.new("M03"), T.new("M03"), T.new(PERIOD_MONTHLY, -3)].uniq.size
+  end
+
   def test_set_period
     term = T.new("M03")
     term.set_period(PERIOD_WEEKLY)
